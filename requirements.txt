@@ -1,0 +1,5 @@
+cloudscraper>=1.2.0
+beautifulsoup4>=4.12.0
+selenium>=4.15.0
+thefuzz[speedup]>=0.22.0
+python-Levenshtein>=0.25.0
