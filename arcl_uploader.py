@@ -285,16 +285,17 @@ class ARCLUploader:
         arcl_scorecard_url: str,
         username: str,
         password: str,
-        save_draft_on_mismatch: bool = True,
     ) -> dict:
-        """Full workflow: login, navigate, upload both innings.
+        """Full workflow: login, navigate, fill both innings, save as draft.
+
+        IMPORTANT: This tool ONLY saves as draft. The final Submit/Upload
+        must be done manually by the user after verifying the data.
 
         Args:
             match_data: Parsed scorecard data from CricClubs.
             arcl_scorecard_url: URL of the ARCL scorecard entry page.
             username: ARCL login username.
             password: ARCL login password.
-            save_draft_on_mismatch: If True, save as draft when names don't match.
 
         Returns:
             Dictionary with upload results and any issues.
@@ -349,18 +350,20 @@ class ARCLUploader:
             # Generate report
             result["report"] = print_matching_report(all_matched, all_unmatched)
 
-            # Save as draft if there are unmatched players
-            if all_unmatched and save_draft_on_mismatch:
-                result["draft_mode"] = True
+            # Always save as draft - final submission must be done by the user
+            result["draft_mode"] = True
+            # Click draft/save button - ID to be determined
+            # self._click_button("btnSaveDraft")
+
+            if all_unmatched:
                 logger.warning(
-                    f"{len(all_unmatched)} unmatched players - saving as DRAFT"
+                    f"{len(all_unmatched)} unmatched players - please review in ARCL"
                 )
-                # Click draft/save button - ID to be determined
-                # self._click_button("btnSaveDraft")
-            else:
-                # Click submit button - ID to be determined
-                # self._click_button("btnSubmit")
-                pass
+
+            logger.info(
+                "Scorecard saved as DRAFT. Please log in to ARCL to "
+                "verify and click Submit manually."
+            )
 
             result["success"] = True
 

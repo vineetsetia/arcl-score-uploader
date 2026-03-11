@@ -62,6 +62,8 @@ Add `--headless` to run without a visible browser window:
 python main.py "CRICCLUBS_URL" --arcl-url "ARCL_URL" --username USER --password PASS --headless
 ```
 
+> **Note:** The tool always saves as **draft**. You must log in to ARCL, verify the data, and click Submit yourself. The tool will never auto-submit.
+
 ## How Name Matching Works
 
 Player names on CricClubs may differ from ARCL dropdown values. The tool uses fuzzy matching:

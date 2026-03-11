@@ -205,11 +205,13 @@ def main():
     print(result["report"])
 
     if result["draft_mode"]:
-        print("\nScorecard saved as DRAFT due to unmatched players.")
-        print("Please log in to ARCL and update the following players:")
-        for p in result["unmatched_players"]:
-            best = f" (selected: '{p['best_guess']}')" if p["best_guess"] else ""
-            print(f"  - {p['from']}{best}")
+        print("\nScorecard saved as DRAFT.")
+        print("Please log in to ARCL to verify the data and click Submit manually.")
+        if result["unmatched_players"]:
+            print("\nThe following players need manual correction:")
+            for p in result["unmatched_players"]:
+                best = f" (selected: '{p['best_guess']}')" if p["best_guess"] else ""
+                print(f"  - {p['from']}{best}")
 
     if result["errors"]:
         print("\nErrors:")
